@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Alex Morgan</title>
+  <meta name="description" content="Learn about Alex Morgan, a full-stack developer based in San Francisco with 3+ years of experience building web applications.">
+  <link rel="canonical" href="https://alexmorgan.dev/about.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>(function(){var s=localStorage.getItem('portfolio-theme'),p=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(p?'dark':'light'));})();</script>
+  <style>
+    /* Page-specific: values grid, fun facts, bigger timeline */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+    .value-card {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-md);
+      padding: 1.5rem;
+      transition: all var(--dur-base) var(--ease);
+    }
+    .value-card:hover {
+      border-color: var(--clr-accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .value-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .value-title { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--clr-text); }
+    .value-desc  { font-size: 0.82rem; line-height: 1.65; max-width: none; }
+
+    .page-hero {
+      padding-top: calc(var(--nav-height) + 4rem);
+      padding-bottom: 3rem;
+    }
+    .page-hero h1 { margin-bottom: 1rem; }
+    .page-hero p  { font-size: 1.05rem; max-width: 54ch; }
+
+    .fun-numbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--clr-border);
+      border-bottom: 1px solid var(--clr-border);
+      margin: 2.5rem 0;
+    }
+    .fun-num-item { text-align: center; }
+    .fun-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      color: var(--clr-accent);
+      line-height: 1;
+    }
+    .fun-num-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--clr-text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.35rem;
+    }
+
+    .section-alt { background: var(--clr-bg-2); border-top: 1px solid var(--clr-border); border-bottom: 1px solid var(--clr-border); }
+
+    .faq-list { max-width: 720px; }
+    .faq-item { border-bottom: 1px solid var(--clr-border); }
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem 0;
+      background: none;
+      border: none;
+      color: var(--clr-text);
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: color var(--dur-fast);
+    }
+    .faq-btn:hover { color: var(--clr-accent); }
+    .faq-icon { color: var(--clr-accent); font-size: 1rem; transition: transform var(--dur-base) var(--ease); flex-shrink: 0; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease), padding 0.3s;
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--clr-text-2);
+    }
+    .faq-item.open .faq-answer { max-height: 250px; padding-bottom: 1.25rem; }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+  <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+  <header>
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">alex<span>.</span>morgan</a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active" aria-current="page">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-controls">
+          <button class="theme-btn" aria-label="Toggle theme">🌙</button>
+          <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Page hero -->
+    <section class="page-hero section" aria-label="About page header">
+      <div class="container">
+        <div class="eyebrow" data-reveal>About me</div>
+        <h1 data-reveal>Passionate developer,<br><em class="text-accent">relentless learner.</em></h1>
+        <p data-reveal>I write code for humans, not just machines. Here's a bit more about who I am, how I work, and what I care about.</p>
+      </div>
+    </section>
+
+    <!-- Bio + photo -->
+    <section class="section" style="padding-top:0;" aria-labelledby="bio-heading">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-visual" data-reveal="left">
+            <div class="about-photo" role="img" aria-label="Alex Morgan photo">AM</div>
+            <div class="about-badge" aria-hidden="true">
+              <div class="about-badge-num">50+</div>
+              <div class="about-badge-label">Projects shipped</div>
+            </div>
+          </div>
+
+          <div data-reveal>
+            <h2 id="bio-heading">Hi, I'm Alex</h2>
+            <div class="divider"></div>
+            <p>I'm a full-stack developer based in San Francisco with a Computer Science degree from UC Berkeley. I've spent three-plus years building web products—everything from e-commerce platforms to internal dashboards to open-source tools that people actually use.</p>
+            <p style="margin-top:1rem;">My philosophy is simple: great software is both well-engineered and delightful to use. I care as much about the architectural decisions in the backend as I do about the transitions in the UI. Both matter.</p>
+            <p style="margin-top:1rem;">I also believe strongly in accessibility and performance—not as nice-to-haves, but as basic requirements. A site that's unusable by some users or runs poorly on a mid-range phone is an incomplete product.</p>
+
+            <div class="about-facts" style="margin-top:2rem;" role="list">
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Location</div>
+                <div class="fact-value">San Francisco, CA</div>
+              </div>
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Status</div>
+                <div class="fact-value text-accent">Open to work ✦</div>
+              </div>
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Education</div>
+                <div class="fact-value">B.S. CS — UC Berkeley</div>
+              </div>
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Remote</div>
+                <div class="fact-value">Yes, fully</div>
+              </div>
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Languages</div>
+                <div class="fact-value">EN · ES · ZH</div>
+              </div>
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Timezone</div>
+                <div class="fact-value">PST (UTC−8)</div>
+              </div>
+            </div>
+
+            <div style="margin-top:2rem; display:flex; gap:0.875rem; flex-wrap:wrap;">
+              <a href="contact.html" class="btn btn-primary">Get in touch</a>
+              <a href="#" class="btn btn-outline" download><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download CV</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fun numbers -->
+        <div class="fun-numbers" aria-label="Stats overview">
+          <div class="fun-num-item">
+            <div class="fun-num" data-target="50" data-suffix="+">0+</div>
+            <div class="fun-num-label">Projects Completed</div>
+          </div>
+          <div class="fun-num-item">
+            <div class="fun-num" data-target="30" data-suffix="+">0+</div>
+            <div class="fun-num-label">Happy Clients</div>
+          </div>
+          <div class="fun-num-item">
+            <div class="fun-num" data-target="3" data-suffix="+ yrs">0+ yrs</div>
+            <div class="fun-num-label">Experience</div>
+          </div>
+          <div class="fun-num-item">
+            <div class="fun-num" data-target="12" data-suffix="">0</div>
+            <div class="fun-num-label">Certifications</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section section-alt" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="eyebrow" data-reveal>How I work</div>
+        <h2 id="values-heading" data-reveal>Core values</h2>
+        <p data-reveal>The principles that guide every project I take on.</p>
+        <div class="values-grid">
+          <div class="value-card" data-reveal data-delay="100">
+            <div class="value-icon" aria-hidden="true">♿</div>
+            <div class="value-title">Accessibility first</div>
+            <p class="value-desc">Every user deserves an equally good experience. WCAG compliance isn't a checkbox—it's a baseline.</p>
+          </div>
+          <div class="value-card" data-reveal data-delay="200">
+            <div class="value-icon" aria-hidden="true">⚡</div>
+            <div class="value-title">Performance obsessed</div>
+            <p class="value-desc">Milliseconds matter. I optimise for real users on real devices, not just localhost on a MacBook Pro.</p>
+          </div>
+          <div class="value-card" data-reveal data-delay="300">
+            <div class="value-icon" aria-hidden="true">🧹</div>
+            <div class="value-title">Clean, readable code</div>
+            <p class="value-desc">Code is read far more often than it's written. I write for the next developer, which is often future me.</p>
+          </div>
+          <div class="value-card" data-reveal data-delay="400">
+            <div class="value-icon" aria-hidden="true">📚</div>
+            <div class="value-title">Continuous learning</div>
+            <p class="value-desc">The web moves fast. I stay curious, ship experiments, and am never too proud to unlearn something wrong.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="section" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="eyebrow" data-reveal>Career path</div>
+        <h2 id="experience-heading" data-reveal>Experience &amp; education</h2>
+        <div style="margin-top:3rem;" class="resume-layout">
+          <div data-reveal="left">
+            <div class="resume-col-title">Work</div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="tl-date">2023 — Present</div>
+                <div class="tl-title">Senior Frontend Engineer</div>
+                <div class="tl-org">TechVentures Inc. · San Francisco</div>
+                <p class="tl-desc">Led UI architecture for a SaaS platform serving 50K+ users. Built a React component library, pushed Lighthouse performance score from 61 to 96, and mentored three junior developers.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-date">2022 — 2023</div>
+                <div class="tl-title">Full-Stack Developer</div>
+                <div class="tl-org">LaunchPad Studio · Remote</div>
+                <p class="tl-desc">Delivered 8 client websites and 3 internal tools using React, Node.js, and PostgreSQL. Integrated Stripe payment flows and reduced API response times by 40%.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-date">2021 — 2022</div>
+                <div class="tl-title">Junior Developer</div>
+                <div class="tl-org">NovaApps · Oakland</div>
+                <p class="tl-desc">Built React components for a fintech dashboard. Contributed to a GraphQL API redesign that cut over-fetching by 60% and raised test coverage from 40% to 85%.</p>
+              </div>
+            </div>
+          </div>
+          <div data-reveal="right">
+            <div class="resume-col-title">Education</div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="tl-date">2017 — 2021</div>
+                <div class="tl-title">B.S. Computer Science</div>
+                <div class="tl-org">UC Berkeley · GPA 3.8</div>
+                <p class="tl-desc">Focus on software engineering and HCI. Dean's List three semesters. Capstone: accessible UI pattern library, open-sourced with 200+ stars.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-date">2015 — 2017</div>
+                <div class="tl-title">AP Computer Science & Design</div>
+                <div class="tl-org">Lincoln High School</div>
+                <p class="tl-desc">First serious exposure to programming. Built a school event scheduling app that's somehow still running.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" aria-labelledby="faq-heading">
+      <div class="container">
+        <div class="eyebrow" data-reveal>Common questions</div>
+        <h2 id="faq-heading" data-reveal>FAQ</h2>
+        <div class="faq-list" style="margin-top:2.5rem;" data-reveal>
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              Are you open to remote work?
+              <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">Yes, fully. I've been working remotely since 2021 and have solid practices around async communication, documentation, and cross-timezone collaboration.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              Do you do design as well as development?
+              <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">Yes. I work in Figma for UI/UX design and can take a product from blank canvas to shipped code. I can also implement designs from a dedicated design team — whatever works for your workflow.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              What's your typical project process?
+              <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">Discovery → Wireframes/specs → Development (iterative, shipped in stages) → QA → Launch. I believe in constant communication and showing work early rather than big-bang reveals at the end.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              What's your current availability?
+              <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">I'm currently open to both freelance projects and full-time positions. Drop me a message and we can talk through timelines and scope.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-btn" aria-expanded="false">
+              Do you work with non-technical clients?
+              <i class="fa-solid fa-plus faq-icon" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">Absolutely. Translating between technical and non-technical communication is actually one of the things I do well. I'm used to working with founders, marketers, and product managers who aren't engineers.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-bottom" style="border-top:none; padding-top:0;">
+          <p>© 2025 Alex Morgan. <a href="index.html" style="color:var(--clr-accent);">← Back to home</a></p>
+          <p>Built with HTML, CSS &amp; vanilla JS.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // FAQ accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
