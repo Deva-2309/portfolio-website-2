@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Alex Morgan</title>
+  <meta name="description" content="Get in touch with Alex Morgan for freelance projects, job opportunities, or just to say hello. Based in San Francisco, available remotely.">
+  <link rel="canonical" href="https://alexmorgan.dev/contact.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>(function(){var s=localStorage.getItem('portfolio-theme'),p=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(p?'dark':'light'));})();</script>
+  <style>
+    .page-hero { padding-top: calc(var(--nav-height) + 4rem); padding-bottom: 3rem; }
+    .page-hero h1 { margin-bottom: 1rem; }
+
+    /* Subject quick-select chips */
+    .subject-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .subject-chip {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      color: var(--clr-text-2);
+      cursor: pointer;
+      transition: all var(--dur-fast) var(--ease);
+    }
+    .subject-chip:hover,
+    .subject-chip.selected {
+      background: var(--clr-accent-dim);
+      border-color: var(--clr-accent);
+      color: var(--clr-accent);
+    }
+
+    /* Character count */
+    .char-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--clr-text-3);
+      text-align: right;
+      margin-top: 0.25rem;
+    }
+    .char-count.warn { color: #f87171; }
+
+    /* Social links row */
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      color: var(--clr-text-2);
+      transition: all var(--dur-fast);
+    }
+    .social-pill:hover {
+      background: var(--clr-accent-dim);
+      border-color: var(--clr-accent);
+      color: var(--clr-accent);
+    }
+
+    .location-block {
+      background: var(--clr-surface);
+      border: 1px solid var(--clr-border);
+      border-radius: var(--r-md);
+      padding: 1.5rem;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    .location-block-title {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--clr-text-3);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .location-block-value {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--clr-text);
+    }
+    .location-block-sub { font-size: 0.85rem; }
+
+    .section-alt { background: var(--clr-bg-2); border-top: 1px solid var(--clr-border); border-bottom: 1px solid var(--clr-border); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+  <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+  <header>
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">alex<span>.</span>morgan</a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        </ul>
+        <div class="nav-controls">
+          <button class="theme-btn" aria-label="Toggle theme">🌙</button>
+          <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero section" aria-label="Contact page header">
+      <div class="container">
+        <div class="eyebrow" data-reveal>Let's connect</div>
+        <h1 data-reveal>Get in <em class="text-accent">touch</em></h1>
+        <p data-reveal>Whether you have a project, a job opportunity, or just want to say hello — I read every message and reply to most of them.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-labelledby="contact-heading">
+      <div class="container">
+        <h2 class="sr-only" id="contact-heading">Contact form and information</h2>
+
+        <div class="contact-layout">
+
+          <!-- Info -->
+          <div data-reveal="left">
+            <div class="availability-indicator" role="status" aria-live="polite">
+              <div class="avail-dot" aria-hidden="true"></div>
+              Currently available for new projects
+            </div>
+
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+                <div>
+                  <div class="contact-item-label">Email</div>
+                  <div class="contact-item-val"><a href="mailto:hello@alexmorgan.dev">hello@alexmorgan.dev</a></div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+                <div>
+                  <div class="contact-item-label">Location</div>
+                  <div class="contact-item-val">San Francisco, CA · Remote OK</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                  <div class="contact-item-label">Response time</div>
+                  <div class="contact-item-val">Usually within 24 hours</div>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></div>
+                <div>
+                  <div class="contact-item-label">Availability</div>
+                  <div class="contact-item-val text-accent">Open to full-time &amp; freelance</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-row" aria-label="Social media links">
+              <a href="https://github.com" target="_blank" rel="noopener" class="social-pill" aria-label="GitHub profile">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-pill" aria-label="LinkedIn profile">
+                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener" class="social-pill" aria-label="Twitter profile">
+                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i> Twitter
+              </a>
+              <a href="https://dribbble.com" target="_blank" rel="noopener" class="social-pill" aria-label="Dribbble profile">
+                <i class="fa-brands fa-dribbble" aria-hidden="true"></i> Dribbble
+              </a>
+            </div>
+
+            <div class="location-block" aria-label="Location details">
+              <div class="location-block-title">Based in</div>
+              <div class="location-block-value">San Francisco, California 🌉</div>
+              <p class="location-block-sub">Pacific Time (UTC−8). Open to async work across time zones.</p>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div data-reveal="right">
+            <!-- Subject quick-pick -->
+            <div style="margin-bottom:1.5rem;">
+              <span id="chips-label" style="font-family:var(--font-display);font-size:0.8rem;font-weight:600;color:var(--clr-text-2);display:block;margin-bottom:0.6rem;">What's this about?</span>
+              <div class="subject-chips" role="group" aria-labelledby="chips-label">
+                <button type="button" class="subject-chip" data-subject="Freelance project">Freelance project</button>
+                <button type="button" class="subject-chip" data-subject="Job opportunity">Job opportunity</button>
+                <button type="button" class="subject-chip" data-subject="Collaboration">Collaboration</button>
+                <button type="button" class="subject-chip" data-subject="Just saying hi">Just saying hi</button>
+              </div>
+            </div>
+
+            <form id="contact-form" class="contact-form" novalidate aria-label="Contact form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" class="form-control"
+                    placeholder="Your name" required aria-required="true"
+                    autocomplete="name" aria-describedby="name-err">
+                  <span id="name-err" class="field-err" role="alert">Name is required.</span>
+                </div>
+                <div class="form-group">
+                  <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" class="form-control"
+                    placeholder="you@example.com" required aria-required="true"
+                    autocomplete="email" aria-describedby="email-err">
+                  <span id="email-err" class="field-err" role="alert">Valid email required.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="subject" name="subject" class="form-control"
+                  placeholder="Project inquiry, job opportunity…" required aria-required="true"
+                  aria-describedby="subject-err">
+                <span id="subject-err" class="field-err" role="alert">Subject is required.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="budget">Budget <span style="color:var(--clr-text-3);font-weight:400;">(optional)</span></label>
+                <select id="budget" name="budget" class="form-control">
+                  <option value="" disabled selected>Select a range</option>
+                  <option value="under-1k">Under $1,000</option>
+                  <option value="1k-5k">$1,000 – $5,000</option>
+                  <option value="5k-15k">$5,000 – $15,000</option>
+                  <option value="15k-plus">$15,000+</option>
+                  <option value="discuss">Let's discuss</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" class="form-control"
+                  placeholder="Tell me about your project, timeline, or what you need…"
+                  required aria-required="true" maxlength="1000" rows="5"
+                  aria-describedby="message-err msg-count"></textarea>
+                <span id="message-err" class="field-err" role="alert">Message is required.</span>
+                <div id="msg-count" class="char-count" aria-live="polite">0 / 1000</div>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send message
+                </button>
+                <span style="font-size:0.78rem; color:var(--clr-text-3);">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i> Never shared or sold.
+                </span>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA strip -->
+    <section class="section section-alt" aria-label="Alternative contact methods">
+      <div class="container" style="text-align:center;">
+        <p style="font-size:1.05rem; max-width:50ch; margin:0 auto 1.5rem;" data-reveal>
+          Prefer a more direct approach? Email works great too.
+        </p>
+        <a href="mailto:hello@alexmorgan.dev" class="btn btn-outline" data-reveal>
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i> hello@alexmorgan.dev
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="index.html" class="nav-logo">alex<span>.</span>morgan</a>
+            <p>Full-stack developer crafting fast, accessible web experiences.</p>
+          </div>
+          <div>
+            <div class="footer-links-title">Navigation</div>
+            <nav class="footer-links-group" aria-label="Footer navigation">
+              <a href="index.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="projects.html">Projects</a>
+              <a href="contact.html">Contact</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-links-title">Connect</div>
+            <nav class="footer-links-group" aria-label="Social links">
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://twitter.com" target="_blank" rel="noopener">Twitter / X</a>
+            </nav>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2025 Alex Morgan. Designed &amp; coded by hand.</p>
+          <p>Built with HTML, CSS &amp; vanilla JS — no frameworks harmed.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Subject chip → auto-fill subject input
+    document.querySelectorAll('.subject-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.subject-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        const subjectInput = document.getElementById('subject');
+        if (subjectInput) subjectInput.value = chip.dataset.subject;
+      });
+    });
+
+    // Character counter
+    const msgArea = document.getElementById('message');
+    const msgCount = document.getElementById('msg-count');
+    if (msgArea && msgCount) {
+      msgArea.addEventListener('input', () => {
+        const len = msgArea.value.length;
+        msgCount.textContent = `${len} / 1000`;
+        msgCount.classList.toggle('warn', len > 900);
+      });
+    }
+  </script>
+</body>
+</html>

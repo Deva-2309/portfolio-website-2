@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Morgan — Full-Stack Developer</title>
+  <meta name="description" content="Alex Morgan is a Full-Stack Developer and UI/UX Designer crafting performant, accessible web applications. Available for freelance and full-time roles.">
+  <meta name="author" content="Alex Morgan">
+  <link rel="canonical" href="https://alexmorgan.dev/">
+
+  <meta property="og:title"       content="Alex Morgan — Full-Stack Developer">
+  <meta property="og:description" content="Crafting fast, accessible web experiences.">
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://alexmorgan.dev/">
+
+  <meta name="twitter:card"  content="summary_large_image">
+  <meta name="twitter:title" content="Alex Morgan — Full-Stack Developer">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Theme applied before body renders (avoids flash) -->
+  <script>
+    (function(){
+      var s = localStorage.getItem('portfolio-theme');
+      var p = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s || (p ? 'dark' : 'light'));
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+  <!-- Back to top -->
+  <button id="back-to-top" aria-label="Scroll back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- ══ NAVBAR ══════════════════════════════════════════════════ -->
+  <header>
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo" aria-label="Alex Morgan — Home">
+          alex<span>.</span>morgan
+        </a>
+
+        <ul class="nav-links" role="list">
+          <li><a href="#hero"     class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-controls">
+          <button class="theme-btn" aria-label="Toggle theme">🌙</button>
+          <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ══ HERO ════════════════════════════════════════════════════ -->
+    <section id="hero" class="hero" aria-label="Introduction">
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-greeting">
+            <i class="fa-regular fa-hand-wave" aria-hidden="true"></i>&nbsp; Hello, I'm
+          </p>
+          <h1 class="hero-name">Alex Morgan<span class="text-accent">.</span></h1>
+          <p class="hero-title">
+            I build&nbsp;<span
+              data-typed
+              data-words='["full-stack web apps","accessible UIs","REST APIs","design systems","open-source tools"]'
+              aria-label="web applications and more">full-stack web apps</span><span class="typed-cursor">|</span>
+          </p>
+          <p class="hero-bio">
+            Full-stack developer and UI/UX enthusiast with 3+ years turning designs
+            and business requirements into fast, accessible, production-grade software.
+            Based in San Francisco — open to remote work globally.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fa-solid fa-rocket" aria-hidden="true"></i> View Projects
+            </a>
+            <a href="#contact" class="btn btn-outline">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Hire Me
+            </a>
+          </div>
+          <div class="hero-stack" aria-label="Primary tech stack">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Docker</span>
+          </div>
+        </div>
+
+        <!-- Visual side — shown on 1024px+ via CSS -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-avatar-wrap">
+            <div class="hero-avatar">AM</div>
+            <div class="hero-stat-pill pill-1">
+              <span class="stat-num" data-target="50" data-suffix="+">0+</span>
+              <span class="stat-lbl">Projects</span>
+            </div>
+            <div class="hero-stat-pill pill-2">
+              <span class="stat-num" data-target="3" data-suffix="yrs">0yrs</span>
+              <span class="stat-lbl">Experience</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-hint-line"></div>
+        <span>scroll</span>
+      </div>
+    </section>
+
+    <!-- ══ ABOUT ═══════════════════════════════════════════════════ -->
+    <section id="about" class="section" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="about-grid">
+
+          <div class="about-visual" data-reveal="left">
+            <div class="about-photo" role="img" aria-label="Alex Morgan profile photo">AM</div>
+            <div class="about-badge" aria-hidden="true">
+              <div class="about-badge-num">3+</div>
+              <div class="about-badge-label">Years coding</div>
+            </div>
+          </div>
+
+          <div class="about-text" data-reveal>
+            <div class="eyebrow">About me</div>
+            <h2 id="about-heading">I write code that<br><em class="text-accent">actually ships.</em></h2>
+            <div class="divider"></div>
+            <p>
+              I'm a full-stack developer based in San Francisco with a CS degree from
+              UC Berkeley. I've spent the last three years building web products for
+              startups, agencies, and a few side projects I'm quietly proud of.
+            </p>
+            <p>
+              My sweet spot is the intersection of engineering and design — I care
+              equally about clean abstractions and pixel-level details. I think the
+              best interfaces are the ones you don't notice.
+            </p>
+            <p>
+              When I'm not at a keyboard I'm usually doing something embarrassingly
+              outdoorsy or contributing to open-source projects I use every day.
+            </p>
+
+            <div class="about-facts" role="list">
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Location</div>
+                <div class="fact-value">San Francisco, CA</div>
+              </div>
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Status</div>
+                <div class="fact-value text-accent">Open to work ✦</div>
+              </div>
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Education</div>
+                <div class="fact-value">B.S. CS — UC Berkeley</div>
+              </div>
+              <div class="fact-item" role="listitem">
+                <div class="fact-label">Languages</div>
+                <div class="fact-value">EN · ES · ZH</div>
+              </div>
+            </div>
+
+            <div style="margin-top:2rem; display:flex; gap:0.875rem; flex-wrap:wrap;">
+              <a href="#contact" class="btn btn-primary">Get in touch</a>
+              <a href="resume.html" class="btn btn-outline">Download CV</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SKILLS ══════════════════════════════════════════════════ -->
+    <section id="skills" class="section skills-section" aria-labelledby="skills-heading">
+      <div class="container">
+        <div data-reveal>
+          <div class="eyebrow">Technical skills</div>
+          <h2 id="skills-heading">What I work with</h2>
+          <p style="margin-bottom:2rem;">A snapshot of my current stack — the things I reach for first.</p>
+        </div>
+
+        <div class="skills-filters" role="group" aria-label="Filter skills by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" data-filter="backend">Backend</button>
+          <button class="filter-btn" data-filter="tools">Tools</button>
+        </div>
+
+        <div class="skills-grid" aria-label="Skills list">
+
+          <article class="skill-card" data-category="frontend" data-reveal data-delay="100">
+            <div class="skill-icon-wrap" aria-hidden="true">🌐</div>
+            <div class="skill-name">HTML5 / CSS3</div>
+            <p class="skill-desc">Semantic markup, accessibility, responsive design, animations, and modern layout techniques.</p>
+            <div class="skill-bar-header"><span>Proficiency</span><span>95%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="95%"></div>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="frontend" data-reveal data-delay="200">
+            <div class="skill-icon-wrap" aria-hidden="true">⚛️</div>
+            <div class="skill-name">React / Next.js</div>
+            <p class="skill-desc">Hooks, context, server components, SSR/SSG, and performance optimisation techniques.</p>
+            <div class="skill-bar-header"><span>Proficiency</span><span>88%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="88%"></div>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="frontend" data-reveal data-delay="300">
+            <div class="skill-icon-wrap" aria-hidden="true">🔷</div>
+            <div class="skill-name">TypeScript</div>
+            <p class="skill-desc">Strict mode, generics, utility types, and typed API contracts. Makes large codebases survivable.</p>
+            <div class="skill-bar-header"><span>Proficiency</span><span>84%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="84%"></div>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="backend" data-reveal data-delay="100">
+            <div class="skill-icon-wrap" aria-hidden="true">🟢</div>
+            <div class="skill-name">Node.js / Express</div>
+            <p class="skill-desc">REST APIs, middleware, JWT auth, websockets, and background job queues.</p>
+            <div class="skill-bar-header"><span>Proficiency</span><span>85%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="85%"></div>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="backend" data-reveal data-delay="200">
+            <div class="skill-icon-wrap" aria-hidden="true">🐍</div>
+            <div class="skill-name">Python / Django</div>
+            <p class="skill-desc">Django REST framework, data processing with Pandas, scripting, and automation pipelines.</p>
+            <div class="skill-bar-header"><span>Proficiency</span><span>78%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="78%"></div>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="backend" data-reveal data-delay="300">
+            <div class="skill-icon-wrap" aria-hidden="true">🗄️</div>
+            <div class="skill-name">PostgreSQL / MongoDB</div>
+            <p class="skill-desc">Schema design, query optimisation, indexing strategies, and ORM usage with Prisma/Mongoose.</p>
+            <div class="skill-bar-header"><span>Proficiency</span><span>80%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80%"></div>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="tools" data-reveal data-delay="100">
+            <div class="skill-icon-wrap" aria-hidden="true">🐙</div>
+            <div class="skill-name">Git / GitHub</div>
+            <p class="skill-desc">Branching strategies, pull request workflows, GitHub Actions CI/CD, and code review.</p>
+            <div class="skill-bar-header"><span>Proficiency</span><span>90%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="90%"></div>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="tools" data-reveal data-delay="200">
+            <div class="skill-icon-wrap" aria-hidden="true">🐳</div>
+            <div class="skill-name">Docker / DevOps</div>
+            <p class="skill-desc">Containerisation, Docker Compose, basic Kubernetes, and deployments on AWS and Vercel.</p>
+            <div class="skill-bar-header"><span>Proficiency</span><span>72%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="72%"></div>
+            </div>
+          </article>
+
+          <article class="skill-card" data-category="tools" data-reveal data-delay="300">
+            <div class="skill-icon-wrap" aria-hidden="true">🎨</div>
+            <div class="skill-name">Figma / Design</div>
+            <p class="skill-desc">UI design, component libraries, prototyping, design tokens, and developer handoff.</p>
+            <div class="skill-bar-header"><span>Proficiency</span><span>76%</span></div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="76%"></div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PROJECTS ════════════════════════════════════════════════ -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="container">
+        <div data-reveal>
+          <div class="eyebrow">Selected work</div>
+          <h2 id="projects-heading">Things I've built</h2>
+          <p style="margin-bottom:3rem;">A mix of client work, personal projects, and open-source contributions.</p>
+        </div>
+
+        <div class="projects-grid">
+
+          <article class="project-card" data-reveal data-delay="100">
+            <div class="project-thumb thumb-1">
+              <span aria-hidden="true">🛒</span>
+              <span class="project-badge-status badge-live">Live</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm" aria-label="View NexaShop live">Live</a>
+                <a href="#" class="btn btn-outline btn-sm" aria-label="NexaShop on GitHub">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>NexaShop</h3>
+              <p>Full-stack e-commerce platform with Stripe payments, real-time inventory tracking, and an admin dashboard. Handles ~10K daily users without breaking a sweat.</p>
+              <div class="project-tech">
+                <span class="tag">React</span><span class="tag">Node.js</span>
+                <span class="tag">PostgreSQL</span><span class="tag">Stripe</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal data-delay="200">
+            <div class="project-thumb thumb-2">
+              <span aria-hidden="true">📊</span>
+              <span class="project-badge-status badge-live">Live</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>DataPulse Dashboard</h3>
+              <p>Real-time analytics dashboard with D3 visualisations, WebSocket updates, and role-based access. Built for a SaaS startup's internal ops team.</p>
+              <div class="project-tech">
+                <span class="tag">Next.js</span><span class="tag">D3.js</span>
+                <span class="tag">MongoDB</span><span class="tag">Socket.io</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal data-delay="300">
+            <div class="project-thumb thumb-3">
+              <span aria-hidden="true">🤖</span>
+              <span class="project-badge-status badge-oss">Open Source</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>AskAI Interface</h3>
+              <p>Open-source ChatGPT-style frontend with conversation history, multi-model support, markdown rendering, and a prompt library. 500+ GitHub stars.</p>
+              <div class="project-tech">
+                <span class="tag">React</span><span class="tag">TypeScript</span>
+                <span class="tag">OpenAI API</span><span class="tag">Zustand</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal data-delay="100">
+            <div class="project-thumb thumb-4">
+              <span aria-hidden="true">🌿</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>GreenTrack PWA</h3>
+              <p>Progressive web app for tracking daily carbon footprint, setting reduction goals, and visualising impact with gamification elements.</p>
+              <div class="project-tech">
+                <span class="tag">Vue.js</span><span class="tag">Django</span>
+                <span class="tag">PWA</span><span class="tag">Chart.js</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal data-delay="200">
+            <div class="project-thumb thumb-5">
+              <span aria-hidden="true">🎵</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>WavePlayer</h3>
+              <p>Browser-based music player with waveform visualisation via the Web Audio API, playlist management, and a fully keyboard-accessible interface.</p>
+              <div class="project-tech">
+                <span class="tag">JavaScript</span><span class="tag">Web Audio API</span>
+                <span class="tag">Canvas</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal data-delay="300">
+            <div class="project-thumb thumb-6">
+              <span aria-hidden="true">📝</span>
+              <span class="project-badge-status badge-oss">Open Source</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>NoteFlow Editor</h3>
+              <p>Collaborative markdown editor with CRDT-based real-time sync, version history, and PDF export. Written to scratch my own itch and ended up getting used by a team of 12.</p>
+              <div class="project-tech">
+                <span class="tag">React</span><span class="tag">Yjs</span>
+                <span class="tag">Node.js</span><span class="tag">WebSockets</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div style="text-align:center; margin-top:3rem;" data-reveal>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> More on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ RESUME ══════════════════════════════════════════════════ -->
+    <section id="resume" class="section resume-section" aria-labelledby="resume-heading">
+      <div class="container">
+        <div data-reveal>
+          <div class="eyebrow">Background</div>
+          <h2 id="resume-heading">Experience &amp; Education</h2>
+          <p style="margin-bottom:3rem;">The condensed version. Full PDF below if you need it for something official.</p>
+        </div>
+
+        <div class="resume-layout">
+          <!-- Work experience -->
+          <div data-reveal="left">
+            <div class="resume-col-title">Work experience</div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="tl-date">Jan 2023 — Present</div>
+                <div class="tl-title">Senior Frontend Engineer</div>
+                <div class="tl-org">TechVentures Inc. · San Francisco</div>
+                <p class="tl-desc">Led UI architecture for a SaaS analytics platform serving 50K+ users. Pushed Lighthouse performance from 61 to 96. Built a component library that cut new-feature dev time by 35%.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-date">Jun 2022 — Dec 2022</div>
+                <div class="tl-title">Full-Stack Developer</div>
+                <div class="tl-org">LaunchPad Studio · Remote</div>
+                <p class="tl-desc">Delivered 8 client sites and 3 internal tools. Integrated Stripe flows processing $2M+ annually. Reduced API response times 40% with query optimisation and Redis caching.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-date">Aug 2021 — May 2022</div>
+                <div class="tl-title">Junior Developer</div>
+                <div class="tl-org">NovaApps · Oakland</div>
+                <p class="tl-desc">Built React components for a fintech dashboard. Contributed to a GraphQL redesign that cut over-fetching by 60%. Wrote tests to get coverage from 40% to 85%.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education + certifications -->
+          <div data-reveal="right">
+            <div class="resume-col-title">Education</div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="tl-date">2017 — 2021</div>
+                <div class="tl-title">B.S. Computer Science</div>
+                <div class="tl-org">UC Berkeley · GPA 3.8</div>
+                <p class="tl-desc">Focus on software engineering and HCI. Dean's List three semesters. Capstone project: an accessible UI pattern library, now open-sourced with 200+ stars.</p>
+              </div>
+            </div>
+
+            <div class="resume-col-title" style="margin-top:2rem;">Certifications</div>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="tl-date">2024</div>
+                <div class="tl-title">AWS Solutions Architect — Associate</div>
+                <div class="tl-org">Amazon Web Services</div>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-date">2023</div>
+                <div class="tl-title">Meta Front-End Developer Professional Certificate</div>
+                <div class="tl-org">Meta / Coursera</div>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-date">2023</div>
+                <div class="tl-title">Google UX Design Certificate</div>
+                <div class="tl-org">Google / Coursera</div>
+              </div>
+            </div>
+
+            <div class="resume-cta">
+              <p style="max-width:none; font-size:0.9rem;">Want the properly formatted version?</p>
+              <a href="#" class="btn btn-primary" download>
+                <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Download PDF Resume
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CONTACT ════════════════════════════════════════════════ -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div data-reveal>
+          <div class="eyebrow">Get in touch</div>
+          <h2 id="contact-heading">Let's work together</h2>
+          <p style="margin-bottom:3rem;">Have a project in mind, a job opportunity, or just want to say hi? Fill out the form or email me directly.</p>
+        </div>
+
+        <div class="contact-layout">
+
+          <!-- Info column -->
+          <div data-reveal="left">
+            <div class="availability-indicator" role="status">
+              <div class="avail-dot" aria-hidden="true"></div>
+              Available for new projects
+            </div>
+
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                  <div class="contact-item-label">Email</div>
+                  <div class="contact-item-val">
+                    <a href="mailto:hello@alexmorgan.dev">hello@alexmorgan.dev</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <div class="contact-item-label">Location</div>
+                  <div class="contact-item-val">San Francisco, CA · Remote OK</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <i class="fa-solid fa-clock"></i>
+                </div>
+                <div>
+                  <div class="contact-item-label">Response time</div>
+                  <div class="contact-item-val">Usually within 24 hours</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <i class="fa-brands fa-github"></i>
+                </div>
+                <div>
+                  <div class="contact-item-label">GitHub</div>
+                  <div class="contact-item-val">
+                    <a href="https://github.com" target="_blank" rel="noopener">github.com/alexmorgandev</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" aria-hidden="true">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+                <div>
+                  <div class="contact-item-label">LinkedIn</div>
+                  <div class="contact-item-val">
+                    <a href="https://linkedin.com" target="_blank" rel="noopener">linkedin.com/in/alexmorgandev</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form column -->
+          <div data-reveal="right">
+            <form id="contact-form" class="contact-form" novalidate aria-label="Contact form">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    class="form-control"
+                    placeholder="Your name"
+                    required
+                    aria-required="true"
+                    autocomplete="name"
+                    aria-describedby="name-err"
+                  >
+                  <span id="name-err" class="field-err" role="alert">Name is required.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="you@example.com"
+                    required
+                    aria-required="true"
+                    autocomplete="email"
+                    aria-describedby="email-err"
+                  >
+                  <span id="email-err" class="field-err" role="alert">Please enter a valid email.</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  class="form-control"
+                  placeholder="Project inquiry, job opportunity…"
+                  required
+                  aria-required="true"
+                  aria-describedby="subject-err"
+                >
+                <span id="subject-err" class="field-err" role="alert">Subject is required.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-control"
+                  placeholder="Tell me about your project or what you need…"
+                  required
+                  aria-required="true"
+                  aria-describedby="message-err"
+                  rows="5"
+                ></textarea>
+                <span id="message-err" class="field-err" role="alert">Message is required.</span>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Send message
+                </button>
+                <span style="font-size:0.78rem; color:var(--clr-text-3);">
+                  <i class="fa-solid fa-lock" aria-hidden="true"></i> Never shared.
+                </span>
+              </div>
+
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══ FOOTER ════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#hero" class="nav-logo">alex<span>.</span>morgan</a>
+            <p>Full-stack developer crafting fast, accessible digital experiences.</p>
+          </div>
+          <div>
+            <div class="footer-links-title">Navigation</div>
+            <nav class="footer-links-group" aria-label="Footer navigation">
+              <a href="#about">About</a>
+              <a href="#skills">Skills</a>
+              <a href="#projects">Projects</a>
+              <a href="#resume">Resume</a>
+              <a href="#contact">Contact</a>
+            </nav>
+          </div>
+          <div>
+            <div class="footer-links-title">Connect</div>
+            <nav class="footer-links-group" aria-label="Social links">
+              <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://twitter.com" target="_blank" rel="noopener">Twitter / X</a>
+              <a href="https://dribbble.com" target="_blank" rel="noopener">Dribbble</a>
+            </nav>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2025 Alex Morgan. Designed &amp; coded by hand.</p>
+          <p>Built with HTML, CSS &amp; vanilla JS — no frameworks harmed.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Alex Morgan</title>
+  <meta name="description" content="Browse Alex Morgan's portfolio of full-stack web development projects including e-commerce platforms, SaaS dashboards, and open-source tools.">
+  <link rel="canonical" href="https://alexmorgan.dev/projects.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>(function(){var s=localStorage.getItem('portfolio-theme'),p=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.setAttribute('data-theme',s||(p?'dark':'light'));})();</script>
+  <style>
+    .page-hero { padding-top: calc(var(--nav-height) + 4rem); padding-bottom: 3rem; }
+    .page-hero h1 { margin-bottom: 1rem; }
+
+    /* Project filter tabs */
+    .proj-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Featured project — spans full width on larger screens */
+    .project-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 768px) {
+      .project-card.featured {
+        grid-template-columns: 1fr 1fr;
+      }
+      .project-card.featured .project-thumb {
+        height: 100%;
+        min-height: 280px;
+      }
+    }
+
+    .case-study-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--clr-accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 0.75rem;
+      transition: gap var(--dur-fast);
+    }
+    .case-study-link:hover { gap: 0.6rem; }
+
+    .section-alt { background: var(--clr-bg-2); border-top: 1px solid var(--clr-border); border-bottom: 1px solid var(--clr-border); }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+  <button id="back-to-top" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
+
+  <header>
+    <nav id="navbar" role="navigation" aria-label="Main navigation">
+      <div class="nav-container">
+        <a href="index.html" class="nav-logo">alex<span>.</span>morgan</a>
+        <ul class="nav-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-controls">
+          <button class="theme-btn" aria-label="Toggle theme">🌙</button>
+          <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="page-hero section" aria-label="Projects page header">
+      <div class="container">
+        <div class="eyebrow" data-reveal>Selected work</div>
+        <h1 data-reveal>Things I've <em class="text-accent">built</em></h1>
+        <p data-reveal>A mix of client projects, personal experiments, and open-source work. Click any card to see more details.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 class="sr-only" id="projects-heading">Project showcase</h2>
+
+        <div class="proj-filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+          <button class="filter-btn" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" data-filter="oss">Open Source</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+
+          <!-- Featured: NexaShop -->
+          <article class="project-card featured" data-category="fullstack" data-reveal>
+            <div class="project-thumb thumb-1">
+              <span aria-hidden="true" style="font-size:4rem;">🛒</span>
+              <span class="project-badge-status badge-live">Live</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm" aria-label="View NexaShop live demo">Live demo</a>
+                <a href="#" class="btn btn-outline btn-sm" aria-label="NexaShop GitHub">GitHub</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="eyebrow" style="margin-bottom:0.5rem;">Featured project</div>
+              <h3>NexaShop — E-Commerce Platform</h3>
+              <p>Full-stack e-commerce solution with Stripe payments, real-time inventory, multi-vendor support, and an admin dashboard. Handles around 10K daily active users without breaking a sweat. Lighthouse score: 96.</p>
+              <div class="project-tech">
+                <span class="tag">React</span><span class="tag">Node.js</span>
+                <span class="tag">PostgreSQL</span><span class="tag">Stripe</span><span class="tag">Redis</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Live demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- DataPulse -->
+          <article class="project-card" data-category="fullstack" data-reveal data-delay="100">
+            <div class="project-thumb thumb-2">
+              <span aria-hidden="true">📊</span>
+              <span class="project-badge-status badge-live">Live</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>DataPulse Dashboard</h3>
+              <p>Real-time analytics dashboard with D3 visualisations, WebSocket updates, and role-based access control. Built for a SaaS startup's internal ops team.</p>
+              <div class="project-tech">
+                <span class="tag">Next.js</span><span class="tag">D3.js</span>
+                <span class="tag">MongoDB</span><span class="tag">Socket.io</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- AskAI -->
+          <article class="project-card" data-category="oss frontend" data-reveal data-delay="200">
+            <div class="project-thumb thumb-3">
+              <span aria-hidden="true">🤖</span>
+              <span class="project-badge-status badge-oss">Open Source</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>AskAI Interface</h3>
+              <p>Open-source ChatGPT-style frontend with conversation history, multi-model support, markdown rendering, code highlighting, and a prompt library. 500+ GitHub stars.</p>
+              <div class="project-tech">
+                <span class="tag">React</span><span class="tag">TypeScript</span>
+                <span class="tag">OpenAI API</span><span class="tag">Zustand</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- GreenTrack -->
+          <article class="project-card" data-category="fullstack" data-reveal data-delay="100">
+            <div class="project-thumb thumb-4">
+              <span aria-hidden="true">🌿</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>GreenTrack PWA</h3>
+              <p>Progressive web app for tracking daily carbon footprint with goal-setting, data visualisation, and gamification. Works fully offline.</p>
+              <div class="project-tech">
+                <span class="tag">Vue.js</span><span class="tag">Django</span>
+                <span class="tag">PWA</span><span class="tag">Chart.js</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- WavePlayer -->
+          <article class="project-card" data-category="frontend" data-reveal data-delay="200">
+            <div class="project-thumb thumb-5">
+              <span aria-hidden="true">🎵</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>WavePlayer</h3>
+              <p>Browser music player with waveform visualisation via the Web Audio API, playlist management, and a fully keyboard-accessible interface.</p>
+              <div class="project-tech">
+                <span class="tag">JavaScript</span><span class="tag">Web Audio API</span>
+                <span class="tag">Canvas</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- NoteFlow -->
+          <article class="project-card" data-category="oss fullstack" data-reveal data-delay="300">
+            <div class="project-thumb thumb-6">
+              <span aria-hidden="true">📝</span>
+              <span class="project-badge-status badge-oss">Open Source</span>
+              <div class="project-thumb-overlay">
+                <a href="#" class="btn btn-primary btn-sm">Live</a>
+                <a href="#" class="btn btn-outline btn-sm">Code</a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>NoteFlow Editor</h3>
+              <p>Collaborative markdown editor with CRDT-based real-time sync, version history, and PDF export. Built for myself, used by a team of 12.</p>
+              <div class="project-tech">
+                <span class="tag">React</span><span class="tag">Yjs</span>
+                <span class="tag">Node.js</span><span class="tag">WebSockets</span>
+              </div>
+              <div class="project-links">
+                <a href="#" class="btn btn-primary btn-sm"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Demo</a>
+                <a href="#" class="btn btn-outline btn-sm"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div style="text-align:center; margin-top:3rem;" data-reveal>
+          <p style="margin-bottom:1.25rem;">That's the highlight reel. There's plenty more on GitHub.</p>
+          <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-outline">
+            <i class="fa-brands fa-github" aria-hidden="true"></i> View all repositories
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-alt" aria-label="Collaboration call to action">
+      <div class="container" style="text-align:center;">
+        <div class="eyebrow" style="justify-content:center;" data-reveal>What's next?</div>
+        <h2 data-reveal style="margin-bottom:1rem;">Got a project in mind?</h2>
+        <p style="margin:0 auto 2rem; max-width:46ch;" data-reveal>I'm always happy to talk about new ideas, freelance work, or interesting full-time opportunities.</p>
+        <a href="contact.html" class="btn btn-primary" data-reveal>
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Let's talk
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-bottom" style="border-top:none; padding-top:0;">
+          <p>© 2025 Alex Morgan. <a href="index.html" style="color:var(--clr-accent);">← Back to home</a></p>
+          <p>Built with HTML, CSS &amp; vanilla JS.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Multi-category filtering — a card can belong to multiple categories
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('#projects-grid [data-category]').forEach(card => {
+          const cats = card.dataset.category || '';
+          const show = cat === 'all' || cats.split(' ').includes(cat);
+          card.style.opacity = show ? '1' : '0.12';
+          card.style.transform = show ? '' : 'scale(0.97)';
+          card.style.pointerEvents = show ? '' : 'none';
+          card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
